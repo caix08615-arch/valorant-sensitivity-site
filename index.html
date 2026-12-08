@@ -372,8 +372,26 @@ p {
   background: #ff6d68;
 }
 
+.primary-btn:disabled {
+  transform: none;
+  background: #a84a47;
+  color: rgba(19, 13, 13, 0.72);
+  box-shadow: none;
+  cursor: not-allowed;
+  filter: saturate(0.55);
+}
+
+.primary-btn:disabled::before {
+  display: none;
+}
+
 .primary-btn:hover::before {
   transform: translateX(105%) skewX(-20deg);
+}
+
+.primary-btn:disabled:hover {
+  transform: none;
+  background: #a84a47;
 }
 
 .primary-btn > * {
@@ -446,6 +464,13 @@ p {
   color: var(--mint);
   background: rgba(65, 226, 178, 0.05);
   font-size: 0.62rem;
+}
+
+.profile-intro {
+  margin: -0.6rem 0 1.35rem;
+  color: #8f9696;
+  font-size: 0.7rem;
+  line-height: 1.7;
 }
 
 .field {
@@ -711,6 +736,15 @@ p {
   font-family: var(--font-display);
   font-size: 0.55rem;
   letter-spacing: 0.12em;
+}
+
+.author-credit {
+  color: #8f9696;
+}
+
+.author-credit strong {
+  color: var(--coral);
+  font-weight: 700;
 }
 
 body.is-testing .site-header,
@@ -1309,6 +1343,29 @@ kbd {
   line-height: 1.65;
 }
 
+.author-seal {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--line);
+}
+
+.author-seal span {
+  color: #737a7b;
+  font-family: var(--font-display);
+  font-size: 0.55rem;
+  letter-spacing: 0.14em;
+}
+
+.author-seal strong {
+  color: var(--coral);
+  font-size: 0.8rem;
+  letter-spacing: 0.05em;
+}
+
 /* Modal and feedback */
 
 .modal {
@@ -1352,6 +1409,20 @@ kbd {
 
 .modal-panel strong {
   color: var(--paper);
+}
+
+.modal-panel .modal-author {
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+  color: #7f8787;
+  font-family: var(--font-display);
+  font-size: 0.64rem;
+  letter-spacing: 0.1em;
+}
+
+.modal-panel .modal-author strong {
+  color: var(--coral);
 }
 
 .modal-close {
@@ -1586,15 +1657,15 @@ kbd {
             <div class="profile-pulse" aria-label="当前玩家档案">
               <div>
                 <span>DPI</span>
-                <strong id="hero-dpi">800</strong>
+                <strong id="hero-dpi">待填写</strong>
               </div>
               <div>
                 <span>SENS</span>
-                <strong id="hero-sens">0.738</strong>
+                <strong id="hero-sens">待填写</strong>
               </div>
               <div>
                 <span>eDPI</span>
-                <strong id="hero-edpi">590.4</strong>
+                <strong id="hero-edpi">待填写</strong>
               </div>
               <div>
                 <span>STYLE</span>
@@ -1603,11 +1674,11 @@ kbd {
             </div>
 
             <div class="hero-actions">
-              <button class="primary-btn" id="start-btn" type="button">
-                <span>开始 90 秒校准</span>
+              <button class="primary-btn" id="start-btn" type="button" disabled>
+                <span>开始校准</span>
                 <span class="btn-arrow" aria-hidden="true">→</span>
               </button>
-              <div class="micro-copy">准星碰到目标即命中<br>无需点击目标</div>
+              <div class="micro-copy" id="profile-ready-note" aria-live="polite">填写 DPI 和当前灵敏度后即可开始<br>准星碰到目标即命中</div>
             </div>
           </div>
 
@@ -1620,20 +1691,22 @@ kbd {
               <span class="local-chip">本地保存</span>
             </div>
 
+            <p class="profile-intro">先输入你自己的鼠标设置。公开网站不会使用作者的灵敏度预填值。</p>
+
             <form id="profile-form" novalidate>
               <label class="field">
-                <span>鼠标 DPI</span>
+                <span>你的鼠标 DPI</span>
                 <div class="input-frame">
-                  <input id="dpi-input" name="dpi" type="number" min="100" max="32000" step="1" inputmode="numeric" value="800">
+                  <input id="dpi-input" name="dpi" type="number" min="100" max="32000" step="1" inputmode="numeric" placeholder="例如 800" value="">
                   <span>DPI</span>
                 </div>
                 <small class="field-error" id="dpi-error"></small>
               </label>
 
               <label class="field">
-                <span>当前游戏内灵敏度</span>
+                <span>你的当前游戏内灵敏度</span>
                 <div class="input-frame">
-                  <input id="sens-input" name="sensitivity" type="number" min="0.1" max="10" step="0.001" inputmode="decimal" value="0.738">
+                  <input id="sens-input" name="sensitivity" type="number" min="0.1" max="10" step="0.001" inputmode="decimal" placeholder="例如 0.738" value="">
                   <span>SENS</span>
                 </div>
                 <small class="field-error" id="sens-error"></small>
@@ -1651,7 +1724,7 @@ kbd {
 
               <div class="edpi-strip">
                 <span>实时 eDPI</span>
-                <strong id="form-edpi">590.4</strong>
+                <strong id="form-edpi">—</strong>
               </div>
               <button class="secondary-btn" id="save-profile-btn" type="submit">保存档案</button>
             </form>
@@ -1783,7 +1856,11 @@ kbd {
                 <li>将“瞄准灵敏度”改为上方推荐值</li>
                 <li>先进训练场适应 10 分钟，再进入对战</li>
               </ol>
-              <p>建议值仅修改游戏内灵敏度，不需要更改 800 DPI。</p>
+              <p>建议值仅修改游戏内灵敏度，无需更改你当前的鼠标 DPI。</p>
+              <div class="author-seal">
+                <span>CALIBRATION SYSTEM DESIGN</span>
+                <strong>他让我滚</strong>
+              </div>
             </div>
           </div>
         </div>
@@ -1799,6 +1876,7 @@ kbd {
         <p>倒计时根据浏览器高精度时间计算。即使掉帧，数字也会在下一帧按真实剩余时间更新，不会因为累加计时误停。</p>
         <p>推荐值以你填写的当前灵敏度为中心，单次最多调整约 20%，最终限制在 <strong>0.100–10.000</strong>，保留三位小数。</p>
         <p>这是本地 Aim Lab 风格校准，不调用官方 Aim Lab，也不代表 Riot Games 官方建议。数据只保存在本机浏览器。</p>
+        <p class="modal-author">设计与校准逻辑 / <strong>他让我滚</strong></p>
       </div>
     </div>
 
@@ -1806,6 +1884,7 @@ kbd {
 
     <footer class="site-footer">
       <span>NOVA//SENS · LOCAL AIM CALIBRATION</span>
+      <span class="author-credit">DESIGNED BY <strong>他让我滚</strong></span>
       <span>NOT AFFILIATED WITH RIOT GAMES</span>
     </footer>
 
@@ -1934,7 +2013,7 @@ window.ValorantSensCore = Object.freeze({
     profile: "nova-sens-profile-v1",
     result: "nova-sens-result-v1"
   };
-  const DEFAULT_PROFILE = { dpi: 800, sensitivity: 0.738, style: "wrist" };
+  const EMPTY_PROFILE = { dpi: "", sensitivity: "", style: "wrist" };
   const STYLE_LABELS = { wrist: "手腕型", hybrid: "手腕＋手臂", arm: "手臂型" };
   const TEST_MODE = new URLSearchParams(window.location.search).has("test");
   const TIMING = TEST_MODE
@@ -1991,7 +2070,7 @@ window.ValorantSensCore = Object.freeze({
     toast: $("#toast")
   };
 
-  let profile = loadProfile();
+  let profile = loadProfile() ?? { ...EMPTY_PROFILE };
   let currentView = "home";
   let active = null;
   let sessionToken = 0;
@@ -2024,13 +2103,13 @@ window.ValorantSensCore = Object.freeze({
 
   function loadProfile() {
     const raw = safeGet(STORAGE_KEYS.profile);
-    if (!raw) return { ...DEFAULT_PROFILE };
+    if (!raw) return null;
     try {
       const parsed = JSON.parse(raw);
       const validated = Core.validateProfile(parsed);
-      return validated.ok ? validated.value : { ...DEFAULT_PROFILE };
+      return validated.ok ? validated.value : null;
     } catch {
-      return { ...DEFAULT_PROFILE };
+      return null;
     }
   }
 
@@ -2053,17 +2132,24 @@ window.ValorantSensCore = Object.freeze({
   }
 
   function syncProfileUI() {
-    elements.dpi.value = profile.dpi;
-    elements.sens.value = profile.sensitivity.toFixed(3);
+    const hasProfile =
+      profile.dpi !== "" && profile.sensitivity !== "" && Number.isFinite(Number(profile.dpi));
+    elements.dpi.value = hasProfile ? profile.dpi : "";
+    elements.sens.value = hasProfile ? Number(profile.sensitivity).toFixed(3) : "";
     elements.styles.forEach((button) => {
       button.classList.toggle("active", button.dataset.style === profile.style);
       button.setAttribute("aria-pressed", String(button.dataset.style === profile.style));
     });
-    $("#hero-dpi").textContent = profile.dpi;
-    $("#hero-sens").textContent = profile.sensitivity.toFixed(3);
-    $("#hero-edpi").textContent = Core.calcEdpi(profile.dpi, profile.sensitivity).toFixed(1);
+    $("#hero-dpi").textContent = hasProfile ? profile.dpi : "待填写";
+    $("#hero-sens").textContent = hasProfile ? Number(profile.sensitivity).toFixed(3) : "待填写";
+    $("#hero-edpi").textContent = hasProfile
+      ? Core.calcEdpi(profile.dpi, profile.sensitivity).toFixed(1)
+      : "待填写";
     $("#hero-style").textContent = STYLE_LABELS[profile.style];
-    $("#form-edpi").textContent = Core.calcEdpi(profile.dpi, profile.sensitivity).toFixed(1);
+    $("#form-edpi").textContent = hasProfile
+      ? Core.calcEdpi(profile.dpi, profile.sensitivity).toFixed(1)
+      : "—";
+    updateStartAvailability();
   }
 
   function readFormProfile() {
@@ -2096,6 +2182,25 @@ window.ValorantSensCore = Object.freeze({
     $("#form-edpi").textContent = validated.ok
       ? Core.calcEdpi(validated.value.dpi, validated.value.sensitivity).toFixed(1)
       : "—";
+    $("#hero-dpi").textContent = elements.dpi.value.trim() || "待填写";
+    $("#hero-sens").textContent = elements.sens.value.trim()
+      ? Number(elements.sens.value).toFixed(3)
+      : "待填写";
+    $("#hero-edpi").textContent = validated.ok
+      ? Core.calcEdpi(validated.value.dpi, validated.value.sensitivity).toFixed(1)
+      : "待填写";
+    const selected = elements.styles.find((button) => button.classList.contains("active"));
+    $("#hero-style").textContent = STYLE_LABELS[selected?.dataset.style ?? profile.style];
+    updateStartAvailability();
+  }
+
+  function updateStartAvailability() {
+    const valid = Core.validateProfile(readFormProfile()).ok;
+    const startButton = $("#start-btn");
+    startButton.disabled = !valid;
+    $("#profile-ready-note").innerHTML = valid
+      ? "设置已就绪，可以开始校准<br>准星碰到目标即命中"
+      : "填写 DPI 和当前灵敏度后即可开始<br>准星碰到目标即命中";
   }
 
   function showView(view) {
