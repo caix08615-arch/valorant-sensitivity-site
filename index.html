@@ -253,6 +253,27 @@ a:focus-visible,
   max-width: 820px;
 }
 
+.hero-author {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  margin-bottom: 1.2rem;
+  color: #8e9595;
+  font-family: var(--font-display);
+  font-size: 0.66rem;
+  font-weight: 650;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.hero-author strong {
+  color: var(--coral);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  text-transform: none;
+}
+
 .eyebrow,
 .section-index {
   color: var(--muted);
@@ -274,14 +295,96 @@ p {
   margin-top: 0;
 }
 
+.hero-art-wrap {
+  position: relative;
+  z-index: 1;
+  width: fit-content;
+  max-width: 100%;
+}
+
 .hero-copy h1 {
-  margin: 1.35rem 0 1.5rem;
+  position: relative;
+  z-index: 2;
+  margin: 0.45rem 0 1.55rem;
   font-family: var(--font-display);
-  font-size: clamp(4rem, 7.1vw, 7.8rem);
+  font-size: clamp(3.4rem, 4.7vw, 5.4rem);
   font-stretch: condensed;
   font-weight: 700;
-  line-height: 0.88;
-  letter-spacing: -0.065em;
+  line-height: 0.98;
+  letter-spacing: -0.055em;
+  white-space: nowrap;
+}
+
+.hero-aim-motif {
+  position: absolute;
+  z-index: 0;
+  top: -4.4rem;
+  right: -5.5rem;
+  width: 19rem;
+  height: 13rem;
+  opacity: 0.62;
+  pointer-events: none;
+}
+
+.hero-aim-motif::before,
+.hero-aim-motif::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 0;
+  border: 1px solid rgba(255, 91, 85, 0.3);
+  border-radius: 50%;
+  transform: translateY(-50%);
+}
+
+.hero-aim-motif::before {
+  width: 11.5rem;
+  height: 11.5rem;
+  box-shadow:
+    0 0 0 1.8rem rgba(255, 91, 85, 0.025),
+    0 0 50px rgba(255, 91, 85, 0.08);
+}
+
+.hero-aim-motif::after {
+  width: 7.5rem;
+  height: 7.5rem;
+  border-style: dashed;
+  opacity: 0.65;
+}
+
+.hero-aim-motif i {
+  position: absolute;
+  z-index: 1;
+  display: block;
+  background: linear-gradient(90deg, transparent, rgba(255, 91, 85, 0.5), transparent);
+}
+
+.hero-aim-motif i:first-child {
+  top: 50%;
+  right: -8%;
+  width: 116%;
+  height: 1px;
+}
+
+.hero-aim-motif i:nth-child(2) {
+  top: 1%;
+  right: 30%;
+  width: 1px;
+  height: 98%;
+  background: linear-gradient(transparent, rgba(255, 91, 85, 0.5), transparent);
+}
+
+.hero-aim-motif b {
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  right: 30%;
+  width: 0.6rem;
+  height: 0.6rem;
+  border: 1px solid rgba(255, 91, 85, 0.7);
+  transform: translate(50%, -50%) rotate(45deg);
+  background: rgba(255, 91, 85, 0.06);
+  box-shadow: 0 0 18px rgba(255, 91, 85, 0.25);
 }
 
 .hero-copy h1 em,
@@ -1472,7 +1575,7 @@ kbd {
   }
 
   .hero-copy h1 {
-    font-size: clamp(3.6rem, 10vw, 6.8rem);
+    font-size: clamp(3.4rem, 6.7vw, 5.2rem);
   }
 
   .profile-card {
@@ -1522,7 +1625,26 @@ kbd {
   }
 
   .hero-copy h1 {
-    font-size: clamp(3.1rem, 15vw, 5.2rem);
+    font-size: clamp(2.6rem, 11vw, 3.8rem);
+    white-space: normal;
+  }
+
+  .hero-aim-motif {
+    top: -2.5rem;
+    right: -2rem;
+    width: 12rem;
+    height: 9rem;
+    opacity: 0.2;
+  }
+
+  .hero-aim-motif::before {
+    width: 8rem;
+    height: 8rem;
+  }
+
+  .hero-aim-motif::after {
+    width: 5rem;
+    height: 5rem;
   }
 
   .profile-pulse {
@@ -1649,10 +1771,14 @@ kbd {
       <section id="home-view" class="view active" aria-labelledby="home-title">
         <div class="home-grid">
           <div class="hero-copy">
-            <div class="eyebrow"><span>WRIST PROFILE</span> / PERSONAL AIM SYSTEM</div>
-            <h1 id="home-title">你的手感，<br><em>不是别人的参数。</em></h1>
+            <div class="hero-author">设计与校准 / <strong>他让我滚（Calm）</strong></div>
+            <div class="eyebrow"><span>VALORANT</span> / AIM CALIBRATION</div>
+            <div class="hero-art-wrap">
+              <div class="hero-aim-motif" aria-hidden="true"><i></i><i></i><b></b></div>
+              <h1 id="home-title">无畏契约灵敏度测试</h1>
+            </div>
             <p class="lede">
-              三项准星接触测试，读取你的甩枪、追踪与微调习惯。不靠猜测，不做模板搬运，生成可直接输入无畏契约的灵敏度。
+              通过甩枪、追踪和微调三项准星接触测试，生成适合你操作习惯、可直接输入无畏契约的灵敏度。
             </p>
 
             <div class="profile-pulse" aria-label="当前玩家档案">
@@ -1860,7 +1986,7 @@ kbd {
               <p>建议值仅修改游戏内灵敏度，无需更改你当前的鼠标 DPI。</p>
               <div class="author-seal">
                 <span>CALIBRATION SYSTEM DESIGN</span>
-                <strong>他让我滚</strong>
+                <strong>他让我滚（Calm）</strong>
               </div>
             </div>
           </div>
@@ -1877,7 +2003,7 @@ kbd {
         <p>倒计时根据浏览器高精度时间计算。即使掉帧，数字也会在下一帧按真实剩余时间更新，不会因为累加计时误停。</p>
         <p>推荐值以你填写的当前灵敏度为中心，单次最多调整约 20%，最终限制在 <strong>0.100–10.000</strong>，保留三位小数。</p>
         <p>这是本地 Aim Lab 风格校准，不调用官方 Aim Lab，也不代表 Riot Games 官方建议。数据只保存在本机浏览器。</p>
-        <p class="modal-author">设计与校准逻辑 / <strong>他让我滚</strong></p>
+        <p class="modal-author">设计与校准逻辑 / <strong>他让我滚（Calm）</strong></p>
       </div>
     </div>
 
@@ -1885,7 +2011,7 @@ kbd {
 
     <footer class="site-footer">
       <span>NOVA//SENS · LOCAL AIM CALIBRATION</span>
-      <span class="author-credit">DESIGNED BY <strong>他让我滚</strong></span>
+      <span class="author-credit">DESIGNED BY <strong>他让我滚（Calm）</strong></span>
       <span>NOT AFFILIATED WITH RIOT GAMES</span>
     </footer>
 
